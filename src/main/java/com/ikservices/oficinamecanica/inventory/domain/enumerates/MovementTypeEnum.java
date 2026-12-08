@@ -1,21 +1,20 @@
 package com.ikservices.oficinamecanica.inventory.domain.enumerates;
 
-import java.util.Objects;
+import com.ikservices.oficinamecanica.commons.exception.IKException;
 
 public enum MovementTypeEnum {
-	OUTPUT,
+	NONE,
 	INPUT,
+	OUTPUT,
 	FINAL_BALANCE;
 	
-	public static MovementTypeEnum findByIndex(Integer index) {
-		if(Objects.nonNull(index)) {
-			for(MovementTypeEnum value : MovementTypeEnum.values()) {
-				if(value.ordinal() == index) {
-					return value;
-				}
+	public static MovementTypeEnum findByIndex(int index) {
+		for(MovementTypeEnum value : MovementTypeEnum.values()) {
+			if(value.ordinal() == index) {
+				return value;
 			}
 		}
 		
-		return null;
+		throw new IKException("Movement type not found: " + index);		
 	}
 }

@@ -12,8 +12,8 @@ public interface MovementRepositoryJPA extends JpaRepository<MovementEntity, Mov
 	@Query("SELECT m FROM MovementEntity m WHERE "
 			+ "m.id.workshopId = :workshopId "
 			+ "AND m.partId = :partId "
-			+ "AND ((:movementType = 'CREDIT' AND m.movementType = 1) "
-			+ "OR (:movementType = 'DEBIT' AND m.movementType = 2) "
+			+ "AND ((:movementType = 'INPUT' AND m.movementType = 1) "
+			+ "OR (:movementType = 'OUTPUT' AND m.movementType = 2) "
 			+ "OR (:movementType = 'NONE')) "
 			+ "AND m.movementDate BETWEEN :startDate AND :endDate "
 			+ "ORDER BY m.movementDate")
