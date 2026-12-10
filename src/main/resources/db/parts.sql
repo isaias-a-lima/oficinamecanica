@@ -17,5 +17,7 @@ ALTER TABLE parts ADD COLUMN brand VARCHAR(100) NOT NULL COMMENT 'Part brand';
 --2024-12-30 22:00 - Portugal - Isaias Lima - Add new columns.
 ALTER TABLE parts
 ADD COLUMN fits VARCHAR(255) NOT NULL COMMENT 'It describe which cars the part fits' AFTER description,
-ADD COLUMN manufacturercode VARCHAR(100) NULL COMMENT 'Manufacturer code' AFTER fits
-;
+ADD COLUMN manufacturercode VARCHAR(100) NULL COMMENT 'Manufacturer code' AFTER fits;
+
+INSERT INTO parts(partid, workshopid, description, cost, profit, balance, brand, fits, manufacturercode)
+VALUES (1, 1, "pastilha de freio", 100.00, 50.00, 10, "marca", "fits", "manufacturer code");

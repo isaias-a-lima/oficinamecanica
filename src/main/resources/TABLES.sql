@@ -141,7 +141,7 @@ ADD COLUMN type CHAR(1) NOT NULL COMMENT 'Tax payer type' AFTER workshopid;
 INSERT INTO suppliers(supplierid, workshopid, iddoc, name, landline, mobilephone, email, postalcode,
 address, city, state, type)
 VALUES(1, 1, '12345678000199', 'Paulinho Auto Peças', '+55 11 2222-3333', 
-'+55 11 99999-4444', 'paulinhoap@teste.com', '02323-000', 'Rua do auto peças',
+'+55 11 99999-4444', 'paulinhoap@teste.com', '02323-00', 'Rua do auto peças',
 'São Paulo', 'SP', 'J');
 
 INSERT INTO suppliers(supplierid, workshopid, iddoc, name, landline, mobilephone, email, postalcode,

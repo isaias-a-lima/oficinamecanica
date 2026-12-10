@@ -37,7 +37,7 @@ CONSTRAINT fk_parts_inventory_mov FOREIGN KEY(partid, workshopid) REFERENCES par
 
 --2026-04-10 11:57 - Brazil - Mateus Lima - Insert into inventory_mov table.
 insert into inventory_mov (workshopid, inventoryid, movdate, movtype, docnumber, supplierid, partid, qty, source)
-values (1, 1, date('2026-03-10'), 1, 1001, 1, 1, 50, 1);
+values (1, 1, date('2026-03-10'), 1, "1001", 1, 1, 50, 1);
 
 insert into inventory_mov (workshopid, inventoryid, movdate, movtype, docnumber, supplierid, partid, qty, source)
 values (1, 2, date('2026-03-10'), 1, 1001, 1, 1, 100, 1);
