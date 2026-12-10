@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.repository.query.Param;
+
 import com.ikservices.oficinamecanica.commons.constants.Constants;
 import com.ikservices.oficinamecanica.commons.exception.IKException;
 import com.ikservices.oficinamecanica.commons.response.IKMessage;
@@ -22,15 +24,13 @@ import com.ikservices.oficinamecanica.parts.infra.persistence.PartEntityId;
 import com.ikservices.oficinamecanica.parts.infra.persistence.PartRepositoryJPA;
 
 public class MovementRepositoryImpl implements MovementRepository {
+	
 	private final MovementConverter converter;
 	private final MovementRepositoryJPA repositoryJPA;
-	private final PartRepositoryJPA partRepositoryJPA;
 	
-	public MovementRepositoryImpl(MovementConverter converter, MovementRepositoryJPA repositoryJPA,
-			PartRepositoryJPA partRepositoryJPA) {
+	public MovementRepositoryImpl(MovementConverter converter, MovementRepositoryJPA repositoryJPA, PartRepositoryJPA partRepositoryJPA) {
 		this.converter = converter;
 		this.repositoryJPA = repositoryJPA;
-		this.partRepositoryJPA = partRepositoryJPA;
 	}
 	
 	@Override
@@ -50,12 +50,6 @@ public class MovementRepositoryImpl implements MovementRepository {
 		return converter.parseEntityToDomainList(repositoryJPA.listMovementByPartAndType(partId, workshopId, startDate, endDate, movementTypeEnum.toString()));
 	}
 
-	
-	@Override
-	public Integer getBalanceByPart(Integer partId, Long workshopId) {
-		return null;
-	}
-
 	@Override
 	public InventoryMovement updateMovement(InventoryMovement movement) {
 		// TODO Auto-generated method stub
@@ -69,12 +63,18 @@ public class MovementRepositoryImpl implements MovementRepository {
 
 	@Override
 	public Integer getLastFinalBalanceValueByPart(Integer partId, Long workshopId, LocalDate basedate) {
-		return repositoryJPA.getLastFinalBalanceValueByPart(partId, workshopId, basedate);
+		Optional<Integer> opt = Optional.ofNullable(repositoryJPA.getLastFinalBalanceValueByPart(partId, workshopId, basedate));
+		return opt.orElse(0);
 	}
 
 	@Override
 	public Integer getMovementQuantityByPart(Integer partId, Long workshopId, LocalDate lastFinalBalanceDate) {
 		return repositoryJPA.getMovementQuantityByPart(partId, workshopId, lastFinalBalanceDate);
+	}
+	
+	@Override
+	public Long getNextId(Long workshopId) {
+		return repositoryJPA.getNextId(workshopId);
 	}
 
 }

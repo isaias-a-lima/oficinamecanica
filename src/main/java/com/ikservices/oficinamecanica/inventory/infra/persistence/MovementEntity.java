@@ -9,10 +9,13 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 import com.ikservices.oficinamecanica.inventory.domain.enumerates.MovementTypeEnum;
 import com.ikservices.oficinamecanica.inventory.domain.enumerates.SourceEnum;
+import com.ikservices.oficinamecanica.workshops.infra.persistense.WorkshopEntity;
 
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -30,6 +33,10 @@ import lombok.Setter;
 public class MovementEntity {
 	@EmbeddedId
 	private MovementEntityId id;
+	
+	@ManyToOne
+	@JoinColumn(name = "WORKSHOPID", insertable = false, updatable = false)
+	private WorkshopEntity workshopEntity;	
 	
 	@Column(name="MOVDATE")
 	private LocalDate movementDate;

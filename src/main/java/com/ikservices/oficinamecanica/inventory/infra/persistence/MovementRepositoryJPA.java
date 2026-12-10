@@ -22,12 +22,12 @@ public interface MovementRepositoryJPA extends JpaRepository<MovementEntity, Mov
 			@Param("endDate") LocalDate endDate, @Param("movementType") String movementType);
 	
 	@Query("SELECT MAX(m.movementDate) FROM MovementEntity m WHERE m.partId = :partId AND "
-			+ "m.id.workshopId = :workshopId AND m.movementType = 2")
+			+ "m.id.workshopId = :workshopId AND m.movementType = 3")
 	public LocalDate getLastFinalBalanceDateByPart(@Param("partId") Integer partId, @Param("workshopId") 
 	Long workshopId);
 	
 	@Query("SELECT m.quantity FROM MovementEntity m WHERE m.partId = :partId "
-			+ "AND m.id.workshopId = :workshopId AND m.movementType = 2 AND m.movementDate = :basedate")
+			+ "AND m.id.workshopId = :workshopId AND m.movementType = 3 AND m.movementDate = :basedate")
 	public Integer getLastFinalBalanceValueByPart(@Param("partId") Integer partId, 
 			@Param("workshopId") Long workshopId, @Param("basedate") LocalDate basedate);
 	
@@ -35,7 +35,10 @@ public interface MovementRepositoryJPA extends JpaRepository<MovementEntity, Mov
 			+ "WHEN m.movementType = 0 THEN -m.quantity "
 			+ "ELSE 0 END"
 			+ "), 0) FROM MovementEntity m WHERE m.partId = :partId AND "
-			+ "m.id.workshopId = :workshopId AND m.movementDate > :lastFinalBalanceDate")
+			+ "m.id.workshopId = :workshopId AND (:lastFinalBalanceDate IS NULL OR m.movementDate > :lastFinalBalanceDate)")
 	public Integer getMovementQuantityByPart(@Param("partId") Integer partId, 
 			@Param("workshopId") Long workshopId, @Param("lastFinalBalanceDate") LocalDate lastFinalBalanceDate);
+	
+	@Query("SELECT CASE WHEN MAX(m.id.inventoryId) IS NULL THEN 1 ELSE (MAX(m.id.inventoryId) + 1) END FROM MovementEntity m WHERE m.workshopEntity.id = :workshopId")
+	public Long getNextId(@Param("workshopId") Long workshopId);
 }

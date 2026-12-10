@@ -1,6 +1,5 @@
 package com.ikservices.oficinamecanica.inventory.infra.controller;
 
-import java.time.LocalDate;
 import java.util.List;
 
 import org.hibernate.validator.internal.util.stereotypes.Lazy;
@@ -23,14 +22,10 @@ import com.ikservices.oficinamecanica.commons.utils.DateUtil;
 import com.ikservices.oficinamecanica.commons.utils.IKLoggerUtil;
 import com.ikservices.oficinamecanica.inventory.MovementConverter;
 import com.ikservices.oficinamecanica.inventory.application.usecases.GetBalanceByPart;
-import com.ikservices.oficinamecanica.inventory.application.usecases.GetLastFinalBalanceDateByPart;
-import com.ikservices.oficinamecanica.inventory.application.usecases.GetLastFinalBalanceValueByPart;
 import com.ikservices.oficinamecanica.inventory.application.usecases.GetMovement;
-import com.ikservices.oficinamecanica.inventory.application.usecases.GetMovementQuantityByPart;
 import com.ikservices.oficinamecanica.inventory.application.usecases.ListMovementByPartAndType;
 import com.ikservices.oficinamecanica.inventory.application.usecases.SaveMovement;
 import com.ikservices.oficinamecanica.inventory.application.usecases.UpdateMovement;
-import com.ikservices.oficinamecanica.inventory.domain.InventoryMovement;
 import com.ikservices.oficinamecanica.inventory.domain.enumerates.MovementTypeEnum;
 import com.ikservices.oficinamecanica.inventory.infra.constants.MovementConstant;
 import com.ikservices.oficinamecanica.workorders.payments.infra.controller.PaymentController;
@@ -47,11 +42,11 @@ public class MovementController {
 	@Lazy
 	private MovementConverter converter;
 	
-	ListMovementByPartAndType listMovementByPartAndType;
-	GetMovement getMovement;
-	SaveMovement saveMovement;
-	UpdateMovement updateMovement;
-	GetBalanceByPart getBalanceByPart;
+	private final ListMovementByPartAndType listMovementByPartAndType;
+	private final GetMovement getMovement;
+	private final SaveMovement saveMovement;
+	private final UpdateMovement updateMovement;
+	private final GetBalanceByPart getBalanceByPart;
 	
 	public MovementController(ListMovementByPartAndType listMovementByPartAndType, GetMovement getMovement,
 			SaveMovement saveMovement, UpdateMovement updateMovement, GetBalanceByPart getBalanceByPart) {
