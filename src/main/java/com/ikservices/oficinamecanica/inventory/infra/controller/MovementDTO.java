@@ -2,6 +2,8 @@ package com.ikservices.oficinamecanica.inventory.infra.controller;
 
 import java.time.LocalDate;
 
+import com.ikservices.oficinamecanica.inventory.domain.InventoryMovement;
+
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -26,4 +28,16 @@ public class MovementDTO {
 	private Integer partId;
 	private Integer quantity;
 	private Integer source;
+	
+	public MovementDTO(InventoryMovement movement) {
+		this.workshopId = movement.getId().getWorkshopId();
+		this.inventoryId = movement.getId().getInventoryId();
+		this.movementDate = movement.getMovementDate();
+		this.movementType = movement.getMovementType().ordinal();
+		this.documentNumber = movement.getDocumentNumber();
+		this.supplierId = movement.getSupplierId();
+		this.partId = movement.getPartId();
+		this.quantity = movement.getQuantity();
+		this.source = movement.getSourceEnum().ordinal();
+	}
 }

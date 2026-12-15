@@ -2,6 +2,7 @@ package com.ikservices.oficinamecanica.inventory.infra.gateways;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import org.springframework.data.repository.query.Param;
@@ -52,8 +53,16 @@ public class MovementRepositoryImpl implements MovementRepository {
 
 	@Override
 	public InventoryMovement updateMovement(InventoryMovement movement) {
-		// TODO Auto-generated method stub
-		return null;
+		Optional<MovementEntity> optional = repositoryJPA.findById(new MovementEntityId(movement.getId().getWorkshopId(), 
+				movement.getId().getInventoryId()));
+		
+		MovementEntity entity = optional.orElse(null);
+		
+		if(Objects.nonNull(entity)) {
+			entity.update(converter.parseDomainToEntity(movement));
+		}
+		
+		return converter.parseEntityToDomain(entity);
 	}
 
 	@Override

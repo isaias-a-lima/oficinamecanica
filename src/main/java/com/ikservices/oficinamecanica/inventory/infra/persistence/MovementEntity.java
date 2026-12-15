@@ -60,23 +60,8 @@ public class MovementEntity {
 	private SourceEnum source;
 	
 	public void update(MovementEntity entity) {
-		if(Objects.nonNull(entity.getMovementType())) {
-			this.movementType = entity.movementType;
-		}
-		if(Objects.nonNull(entity.getDocumentNumber())) {
-			this.documentNumber = entity.getDocumentNumber();
-		}
-		if(Objects.nonNull(entity.getSupplierId())) {
-			this.supplierId = entity.getSupplierId();
-		}
-		if(Objects.nonNull(entity.getPartId())) {
-			this.partId = entity.getPartId();
-		}
 		if(Objects.nonNull(entity.getQuantity())) {
 			this.quantity = entity.getQuantity();
-		}
-		if(Objects.nonNull(entity.getSource())) {
-			this.source = entity.getSource();
 		}
 	}
 }

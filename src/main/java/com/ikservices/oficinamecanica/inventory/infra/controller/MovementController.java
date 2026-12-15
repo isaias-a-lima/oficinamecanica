@@ -9,14 +9,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.util.UriBuilder;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import com.ikservices.oficinamecanica.commons.constants.Constants;
@@ -149,6 +150,24 @@ public class MovementController {
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
 					IKResponse.<MovementDTO>build().addMessage(Constants.DEFAULT_ERROR_CODE, IKMessageType.ERROR, 
 							environment.getProperty(MovementConstant.SAVE_ERROR_MESSAGE)));
+		}
+	}
+	
+	@PutMapping
+	@Transactional
+	public ResponseEntity<IKResponse<MovementDTO>> updateMovement(@RequestBody MovementDTO movementDTO) {
+		try {
+			InventoryMovement movement = updateMovement.execute(converter.parseRequestToDomain(movementDTO));
+			return ResponseEntity.ok(IKResponse.<MovementDTO>build().body(new MovementDTO(movement)).addMessage(Constants.DEFAULT_SUCCESS_CODE, IKMessageType.SUCCESS, 
+					environment.getProperty(MovementConstant.UPDATE_SUCCESS_MESSAGE)));
+		}catch(IKException ike) {
+			LOGGER.error(ike.getMessage(), ike);
+			return ResponseEntity.status(HttpStatus.EXPECTATION_FAILED).body(IKResponse.<MovementDTO>build().addMessage(ike.getIkMessage().getCode(),
+					IKMessageType.getByCode(ike.getIkMessage().getType()), ike.getIkMessage().getMessage()));
+		}catch(Exception e) {
+			LOGGER.error(e.getMessage(), e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(IKResponse.<MovementDTO>build().addMessage(Constants.DEFAULT_ERROR_CODE, 
+					IKMessageType.ERROR, environment.getProperty(MovementConstant.UPDATE_ERROR_MESSAGE)));
 		}
 	}
 }
